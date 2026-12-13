@@ -1,5 +1,8 @@
 # Lean 4 Disproof and Repaired Bound for Written on the Wall II Conjecture 399c
 
+[![Palomar](https://data.palomar-registry.org/badges/PALOMAR-2026-12-13-000030.svg)](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-13-000030)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25149401.svg)](https://doi.org/10.5281/zenodo.25149401)
+[![formal-conjectures PR #10437: open](https://img.shields.io/badge/formal--conjectures_PR_%2310437-open-0969da)](https://github.com/google-deepmind/formal-conjectures/pull/10437)
 [![Palomar Mechanical Preflight](https://github.com/lflowers01/wowii-399c/actions/workflows/palomar-preflight.yml/badge.svg)](https://github.com/lflowers01/wowii-399c/actions/workflows/palomar-preflight.yml)
 
 **Author & Maintainer:** Lucas Daniel Flowers (Purdue University, `lflowers01`)  
