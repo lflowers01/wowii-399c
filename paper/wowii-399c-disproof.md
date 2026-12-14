@@ -1,6 +1,6 @@
 # A Counterexample and Sharp Repaired Bound for Conjecture 399c of *Written on the Wall II*
 
-**Lucas Daniel Flowers** (Purdue University, `lucasdflowers@gmail.com`)  
+**Lucas Daniel Flowers** (Purdue University, `flower58@purdue.edu`)  
 *Autonomous mathematical discovery, Lean 4 formalization, and verification checks performed jointly with **Google Antigravity** (`gemini-4-carbon`, Google DeepMind)*  
 **Date:** December 11, 2026 · **Full Typeset Paper:** [`wowii-399c-disproof.pdf`](wowii-399c-disproof.pdf) ([LaTeX source](wowii-399c-disproof.tex))
 

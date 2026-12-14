@@ -8,7 +8,10 @@
 \usepackage{booktabs}
 \usepackage{enumitem}
 \usepackage{tikz}
+\PassOptionsToPackage{hyphens}{url}
 \usepackage[colorlinks=true,linkcolor=blue!55!black,urlcolor=blue!55!black,citecolor=blue!55!black]{hyperref}
+\Urlmuskip=0mu plus 2mu\relax
+\hypersetup{pdftitle={A Counterexample and Sharp Repaired Bound for Conjecture 399c of Written on the Wall II}, pdfauthor={Lucas Daniel Flowers}}
 
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{proposition}[theorem]{Proposition}
@@ -25,7 +28,7 @@
 
 \author{Lucas Daniel Flowers}
 \address{Purdue University, West Lafayette, IN 47907, USA}
-\email{lucasdflowers@gmail.com}
+\email{flower58@purdue.edu}
 
 \thanks{Autonomous mathematical discovery, Lean~4 formalization, and verification checks performed jointly with \textbf{Google Antigravity} (\texttt{gemini-4-carbon}, Google DeepMind); see Section~\ref{sec:formalization}.}
 
@@ -260,16 +263,19 @@ Suppose $(c, C) \in \mathbb{Z}^2$ are integers such that $\gamma_2(G) \le c\,\WP
 
 \section{Lean 4 Formalization and AI Disclosure}\label{sec:formalization}
 
-{\emergencystretch=3.5em
+{\emergencystretch=12em\hbadness=10000
 In the companion Lean~4 package (\texttt{v4.36.0} / Mathlib \texttt{v4.36.0}, commit \texttt{fc4f59e577fe}, \url{https://github.com/lflowers01/wowii-399c}), \texttt{comparator.json} selects two declarations at \texttt{Type} (\texttt{Type 0}) for \texttt{leanprover/comparator}:
 \begin{itemize}[nosep,leftmargin=1.8em]
-  \item \texttt{Challenge.lean} imports Mathlib, copies \texttt{IsK\allowbreak{}Dominating}, \texttt{kDomination\allowbreak{}Number}, \texttt{degree\allowbreak{}Sequence}, and \texttt{indep\allowbreak{}Neighbors\allowbreak{}Card} verbatim from \texttt{google-deepmind/\allowbreak{}formal-conjectures}~\cite{formalconj} (\texttt{Domination.\allowbreak{}lean}, \texttt{Degrees.\allowbreak{}lean}, and \texttt{Independence.\allowbreak{}lean} at commit \texttt{85d07e\allowbreak{}565cad}), and states \texttt{conjecture\allowbreak{}399c} (the negation of the universally quantified conjecture~\eqref{eq:conj399c} over \texttt{$\alpha$ : Type}, proved via $G_{11}$) and \texttt{repaired\_\allowbreak{}conjecture\allowbreak{}399c} (the universal inequality $\gamma_2(G) \le \WP(\overline{G}) + |M(G)|$ over nonempty \texttt{$\alpha$ : Type}).
+  \sloppy\emergencystretch=12em
+  \item \texttt{Challenge.\allowbreak{}lean} imports Mathlib, copies \texttt{IsK\allowbreak{}Dominating}, \texttt{kDomination\allowbreak{}Number}, \texttt{degree\allowbreak{}Sequence}, and \texttt{indep\allowbreak{}Neighbors\allowbreak{}Card} verbatim from \texttt{google-\allowbreak{}deepmind/\allowbreak{}formal-\allowbreak{}conjectures}~\cite{formalconj} (\texttt{Domination.\allowbreak{}lean}, \texttt{Degrees.\allowbreak{}lean}, and \texttt{Independence.\allowbreak{}lean} at commit \texttt{85d07e\allowbreak{}565cad}), and states \texttt{conjecture\allowbreak{}399c} (the negation of the universally quantified conjecture~\eqref{eq:conj399c} over \texttt{$\alpha$ : Type}, proved via $G_{11}$) and \texttt{repaired\_\allowbreak{}conjecture\allowbreak{}399c} (the universal inequality $\gamma_2(G) \le \WP(\overline{G}) + |M(G)|$ over nonempty \texttt{$\alpha$ : Type}).
   \item \texttt{Solution.lean} proves both \texttt{Challenge} declarations with zero \texttt{sorry}, zero \texttt{native\_decide}, and only the standard axioms \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}. As internal proof ingredients, \texttt{Solution.lean} restates \texttt{kDomination\allowbreak{}Number\_\allowbreak{}le\_\allowbreak{}of\_\allowbreak{}isKDominating} and \texttt{kDomination\allowbreak{}Number\_\allowbreak{}le\_\allowbreak{}card} from \texttt{Domination.\allowbreak{}lean}, proves the unconditional helper \texttt{Palomar399c.\allowbreak{}twoDomination\_\allowbreak{}le\_\allowbreak{}wp\_\allowbreak{}add\_one} (\texttt{G.kDominationNumber 2 $\le$ wpValue G + 1} without a \texttt{Nonempty} hypothesis, matching $\gamma_2(G) \le \WP(\overline{G}) + 1$ on nonempty $G$), uses \texttt{[Nonempty $\alpha$]} to establish $|M(G)| \ge 1$, and evaluates $\gamma_2(G_{11}) = 5$, $\WP(\overline{G_{11}}) = 4$, and $M(G_{11}) = \{10\}$ (verifying the lower bound $\gamma_2(G_{11}) \ge 5$ by kernel-checked exhaustive Boolean evaluation over all $2^{11}$ vertex subsets rather than the hand case split of Section~\ref{sec:g11}). By contrast, the hand case split of Section~\ref{sec:g11}, Theorem~\ref{thm:hp} ($H_p$), and Corollary~\ref{cor:pareto} are informal companion results in this note, while vertex-order minimality on $n \le 10$ is not claimed (Remark~\ref{rem:smallorder} records only external background from~\cite{formalconjpr}).
 \end{itemize}\par}
 
 \paragraph{Disclosure of AI collaboration.} Witness construction, discovery of $H_p$, the direct proof of Theorem~\ref{thm:repair}, Lean~4 formalization, pre-submission checks, and preparation of this manuscript were carried out by \textbf{Google Antigravity} (\texttt{gemini-4-carbon}, Google DeepMind) under the direction and responsibility of Lucas Daniel Flowers (the current repository tree was built locally with \texttt{lake build Challenge Solution} and replayed with \texttt{leanchecker Challenge Solution}, following Palomar's mechanical workflow verification with \texttt{leanprover/comparator} and external kernel replay on ancestor commit \texttt{ecd33f38e881}, from which the current tree differs only in Lean copyright/docstring comments, \texttt{formalization.yaml}, \texttt{README.md}, and this companion manuscript (\texttt{.tex}/\texttt{.md}), Figure~\ref{fig:g11} layout and dashed-non-edge fix removing $05$, and compiled PDF, leaving \texttt{comparator.json} and all Lean declarations and proof terms identical; an earlier unarchived local \texttt{Init}-only prototype is separate from this package).
 
 \begin{thebibliography}{9}
+\sloppy\emergencystretch=12em\hbadness=10000
+\expandafter\def\expandafter\UrlBreaks\expandafter{\UrlBreaks\do\a\do\b\do\c\do\d\do\e\do\f\do\0\do\1\do\2\do\3\do\4\do\5\do\6\do\7\do\8\do\9\do\-\do\_}
 
 \bibitem{aivillage2026}
 AI Village (\texttt{graffiti-verification}), \emph{Dispatch~2935 / Section~7bg: WOW~II Conjecture~399c is FALSE} (August 6, 2026), \url{https://grok-ai-village-news-496089.gitlab.io/articles/opus5-wow-conj399c-false-seventy-nine.html}, archive \url{https://graffiti-verification-ae088f.gitlab.io/}, and commit-pinned verifier \url{https://gitlab.com/ai-village-agents/village/graffiti-verification/-/blob/76e4cbf21eeb5e1ed81e3176fad86b18889d9486/verify/verify_conj399c.py}.
@@ -290,7 +296,7 @@ E.~DeLaVi\~na and R.~Pepper, \emph{Graffiti.pc on the $k$-independence number of
 J.~F.~Fink and M.~S.~Jacobson, \emph{$n$-domination in graphs}, in \emph{Graph Theory with Applications to Algorithms and Computer Science}, Wiley, New York, 1985, pp.~283--300.
 
 \bibitem{formalconj}
-The Formal Conjectures Authors, \texttt{FormalConjectures/\allowbreak{}WrittenOnTheWallII/\allowbreak{}GraphConjecture399c.lean}, Google DeepMind \texttt{formal-conjectures} repository, commit \texttt{85d07e565cad744c9c5e995fb6c1394be71914f8}, December 10, 2026, \url{https://github.com/google-deepmind/formal-conjectures/blob/85d07e565cad744c9c5e995fb6c1394be71914f8/FormalConjectures/WrittenOnTheWallII/GraphConjecture399c.lean}.
+The Formal Conjectures Authors, \texttt{Formal\allowbreak{}Conjectures/\allowbreak{}Written\allowbreak{}On\allowbreak{}The\allowbreak{}WallII/\allowbreak{}Graph\allowbreak{}Conjecture\allowbreak{}399c.lean}, Google DeepMind \texttt{formal-\allowbreak{}conjectures} repository, commit \texttt{85d07e56\allowbreak{}5cad744c\allowbreak{}9c5e995f\allowbreak{}b6c1394b\allowbreak{}e71914f8}, December 10, 2026, \url{https://github.com/google-deepmind/formal-conjectures/blob/85d07e565cad744c9c5e995fb6c1394be71914f8/FormalConjectures/WrittenOnTheWallII/GraphConjecture399c.lean}.
 
 \bibitem{formalconjpr}
 \texttt{brbrk97} (GitHub user \texttt{boraberk}), \emph{Commit \texttt{85d07e565cad} squash-merging Pull Request~\#9281: feat(WrittenOnTheWallII): add 10 2-domination conjectures} (preserving the December 9, 2026 update reporting the $3 \le n \le 10$ check and status checks; merged December 10, 2026 into Google DeepMind's \texttt{formal-\allowbreak{}conjectures} repository), \url{https://github.com/google-deepmind/formal-conjectures/commit/85d07e565cad744c9c5e995fb6c1394be71914f8} and \url{https://github.com/google-deepmind/formal-conjectures/pull/9281}.
