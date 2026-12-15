@@ -43,7 +43,7 @@ Conjecture~399c of DeLaVi\~na's \emph{Written on the Wall~II} (conjectures of \t
 \[
   \gamma_2(G) \le \frac{2}{3}\,\WP(\overline{G}) + 2|M(G)|,
 \]
-where $\gamma_2(G)$ is the $2$-domination number of $G$, $\WP(\overline{G}) = \max\{1 \le k \le n : k + d_k \le n\}$ for the nondecreasing degree sequence $d_1 \le d_2 \le \dots \le d_n$ of $G$, and $M(G)$ is the set of vertices minimizing the open-neighborhood independence number $\alpha(G[N_G(v)])$. (For background, the December 9, 2026 update on PR~\#9281, preserved in the squash-merge commit message of \texttt{85d07e565cad}~\cite{formalconjpr}, reported finding no counterexample across orders $3 \le n \le 10$ --- $11{,}716{,}571$ connected graphs at $n = 10$, or $11{,}989{,}762$ across $3 \le n \le 10$ via OEIS~A001349 --- without a reproducible census artifact; we do not claim or re-verify small-order minimality here.) At $n = 11$ Conjecture~399c fails: following AI Village's August 2026 computational $15$-edge counterexample and unbounded family $G_s$~\cite{aivillage2026}, we exhibit a $31$-edge connected $11$-vertex graph $G_{11}$ (\texttt{graph6} for the displayed $0..10$ labeling: \texttt{JoZfnjtrwC?}) with $\gamma_2(G_{11}) = 5$, $\WP(\overline{G_{11}}) = 4$, and $|M(G_{11})| = 1$ ($5 > 14/3$). We also give an alternative infinite family $H_p$ on $n = 3p + 3$ vertices ($p \ge 5$) satisfying $\WP(\overline{H_p}) = p + 2$, $|M(H_p)| = 1$, and $\gamma_2(H_p) = p + 2$, give a direct proof of the repaired inequality
+where $\gamma_2(G)$ is the $2$-domination number of $G$, $\WP(\overline{G}) = \max\{1 \le k \le n : k + d_k \le n\}$ for the nondecreasing degree sequence $d_1 \le d_2 \le \dots \le d_n$ of $G$, and $M(G)$ is the set of vertices minimizing the open-neighborhood independence number $\alpha(G[N_G(v)])$. (For background, the December 9, 2026 update on PR~\#9281, preserved in the squash-merge commit message of \texttt{85d07e565cad}~\cite{formalconjpr}, reported finding no counterexample across orders $3 \le n \le 10$, covering $11{,}716{,}571$ connected graphs at $n = 10$ or $11{,}989{,}762$ across $3 \le n \le 10$ via OEIS~A001349, without a reproducible census artifact; we do not claim or re-verify small-order minimality here.) At $n = 11$ Conjecture~399c fails: following AI Village's August 2026 computational $15$-edge counterexample and unbounded family $G_s$~\cite{aivillage2026}, we exhibit a $31$-edge connected $11$-vertex graph $G_{11}$ (\texttt{graph6} for the displayed $0..10$ labeling: \texttt{JoZfnjtrwC?}) with $\gamma_2(G_{11}) = 5$, $\WP(\overline{G_{11}}) = 4$, and $|M(G_{11})| = 1$ ($5 > 14/3$). We also give an alternative infinite family $H_p$ on $n = 3p + 3$ vertices ($p \ge 5$) satisfying $\WP(\overline{H_p}) = p + 2$, $|M(H_p)| = 1$, and $\gamma_2(H_p) = p + 2$, give a direct proof of the repaired inequality
 \[
   \gamma_2(G) \le \WP(\overline{G}) + 1 \le \WP(\overline{G}) + |M(G)|
 \]
@@ -137,15 +137,15 @@ $10$ & $\{6\}$                    & $1$ & $1$ & $\{6\}$ \\
   \node (v4)  at ( 5.1, 0.0) {$4$};
 
   % Peripheral attachments (7 edges outside K)
-  \draw[thick] (v10) -- (v6);
-  \draw[thick] (v3) -- (v6) (v3) -- (v7) (v3) -- (v8);
-  \draw[thick] (v4) -- (v1) (v4) -- (v2) (v4) -- (v9);
+  \draw[thick] (v10)--(v6);
+  \draw[thick] (v3)--(v6) (v3)--(v7) (v3)--(v8);
+  \draw[thick] (v4)--(v1) (v4)--(v2) (v4)--(v9);
 
   % Four missing core edges shown dashed
-  \draw[dashed, red!70!black, thick] (v1) -- (v2);
-  \draw[dashed, red!70!black, thick] (v2) -- (v9);
-  \draw[dashed, red!70!black, thick] (v6) -- (v7);
-  \draw[dashed, red!70!black, thick] (v6) -- (v8);
+  \draw[dashed, red!70!black, thick] (v1)--(v2);
+  \draw[dashed, red!70!black, thick] (v2)--(v9);
+  \draw[dashed, red!70!black, thick] (v6)--(v7);
+  \draw[dashed, red!70!black, thick] (v6)--(v8);
 \end{tikzpicture}
 \caption{Structural decomposition of $G_{11}$: the $7$ peripheral edges incident to $10$ ($N(10)=\{6\}$), $3$ ($N(3)=\{6,7,8\}$), and $4$ ($N(4)=\{1,2,9\}$) are drawn solid, and within the $8$-vertex core $K = \{0,1,2,5,6,7,8,9\}$ (solid internal edges omitted for clarity, including $05$), every pair of vertices is adjacent except the four dashed non-edges $12, 29, 67, 68$ ($24 + 7 = 31$ edges).}
 \label{fig:g11}
